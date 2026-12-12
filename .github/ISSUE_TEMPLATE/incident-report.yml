@@ -1,0 +1,50 @@
+name: Report a missing incident or a correction
+description: Tell us about an incident we missed, or an error in an existing record.
+title: "[Report] "
+labels: ["incident-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep Incident Atlas accurate. Every report is checked against public sources before anything changes.
+        Please do not post personal data, leaked files, or links to leak sites, paste sites, Telegram or onion addresses.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you reporting?
+      options:
+        - A missing incident
+        - A correction to an existing record
+    validations:
+      required: true
+  - type: input
+    id: organisation
+    attributes:
+      label: Organisation affected
+      placeholder: e.g. National Australia Bank
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: e.g. Australia
+  - type: input
+    id: date
+    attributes:
+      label: Date disclosed (approximate is fine)
+      placeholder: e.g. 9 December 2026
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public source links
+      description: An official statement, regulator notice or news article (https links). Two independent sources help us publish faster.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened, or what is wrong?
+      description: For a correction, include the record name and what should change.
+    validations:
+      required: true
